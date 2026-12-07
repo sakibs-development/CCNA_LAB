@@ -1,0 +1,13 @@
+access-list 1 deny host 192.168.20.5
+access-list 1 permit any
+
+
+apply acl in vty
+access-class 1 in
+
+apply acl in gigbit port
+ip access-group 1 out
+
+
+extended acl
+access-list 100 deny tcp host 10.10.10.5 host 192.168.10.23 eq www
